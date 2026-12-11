@@ -4,7 +4,7 @@
 
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 2rem 1.5rem 3rem;
   background-color: #0d0d14;
@@ -14,12 +14,12 @@ body {
 
 .Title {
   color: #a8a8ff;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .Title h1 {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 2rem;
+  font-size: 2.25rem;
   margin: 0;
   letter-spacing: 0.02em;
 }
@@ -27,22 +27,22 @@ body {
 .Title p {
   color: #a8a8c4;
   margin: 0.6rem 0 0;
-  font-size: 1rem;
+  font-size: 1.08rem;
 }
 
 .cartes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 2rem;
 }
 
 .carte {
   display: flex;
   flex-direction: column;
-  padding: 1.35rem 1.4rem;
+  padding: 1.6rem 1.75rem;
   background: #1a1a2a;
   border: 1px solid #323250;
-  border-radius: 12px;
+  border-radius: 14px;
   color: #f0f0ff;
   text-decoration: none;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -56,31 +56,31 @@ body {
 }
 
 .carte h2 {
-  font-size: 1.2rem;
+  font-size: 1.38rem;
   line-height: 1.35;
-  margin: 0.35rem 0 0.5rem;
+  margin: 0.4rem 0 0.6rem;
   color: #f6f6ff;
 }
 
 .carte p {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.55;
   color: #c2c2dc;
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
 }
 
 .preview {
   width: 100%;
-  height: 190px;
+  height: 260px;
   object-fit: cover; /* recadre l'image sans la déformer */
-  border-radius: 8px;
-  margin-top: 0.9rem;
+  border-radius: 10px;
+  margin-top: 1rem;
   display: block;
 }
 
 .date {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: #9090b4;
   letter-spacing: 0.03em;
 }
@@ -88,18 +88,18 @@ body {
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
   margin-top: auto;
-  padding-top: 0.4rem;
+  padding-top: 0.5rem;
 }
 
 .tag {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   color: #b8b8ff;
   background: rgba(168, 168, 255, 0.12);
   border: 1px solid rgba(168, 168, 255, 0.25);
-  padding: 0.2rem 0.65rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
 }
 
