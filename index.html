@@ -18,7 +18,7 @@
     <img class="logo" src="logo.png" alt="Logo Agashae">
     <h1>AgaNews</h1>
   </div>
-  <p>Vous pouvez scroller si vous êtez curieux ou rechercher si vous avez un article précis</p>
+  <p>Vous pouvez scroller si vous êtes curieux ou rechercher si vous avez un article précis</p>
 </div>
 
 <!--Aide de Claude pour cette partie-->
@@ -30,6 +30,7 @@
   - Pas de "index.md" : GitHub le convertit en index.html, et un
     dossier ouvre automatiquement son index.html.
 -->
+<div class="cartes">
   <a class="carte" href="articles/AgaNewsEnLigne/" data-tags="web github">
   <!-- <span> conteneur en ligne qui permet d'isoler une partie pour lui appliquer du style ou un comportement dynamique-->
   <span class="date">03.10.2026</span>
@@ -239,6 +240,9 @@
     </div>
     <img class="preview" src="articles/bitchat/Bitchat.png" alt="Notification BitChat sur iPhone">
   </a>
+</div>
+
+<p id="aucun-resultat">Aucun article ne correspond à votre recherche.</p>
 
 
 
@@ -252,14 +256,20 @@ Si le mot est dedans, affiche-la, sinon cache-la
 -->
 <script>
   const champ = document.getElementById("recherche");
+  const aucunResultat = document.getElementById("aucun-resultat");
 
   champ.addEventListener("input", function () {
     const mot = champ.value.toLowerCase();
+    let visibles = 0;
 
     document.querySelectorAll(".carte").forEach(function (carte) {
       const texte = carte.textContent.toLowerCase() + carte.dataset.tags;
-      carte.style.display = texte.includes(mot) ? "block" : "none";
+      const correspond = texte.includes(mot);
+      carte.style.display = correspond ? "" : "none";
+      if (correspond) visibles++;
     });
+
+    aucunResultat.style.display = visibles === 0 ? "block" : "none";
   });
 </script>
 

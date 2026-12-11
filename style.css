@@ -1,88 +1,158 @@
-body {
-  font-family: 'Courier New', Courier, monospace;
-  max-width: 750px;
-  margin: 0 auto;
-  padding: 1.5rem;
-  background-color: #0d0d14;
+* {
+  box-sizing: border-box;
 }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  background-color: #0d0d14;
+  color: #e2e2f0;
+  line-height: 1.5;
+}
+
 .Title {
   color: #a8a8ff;
+  margin-bottom: 1.5rem;
+}
+
+.Title h1 {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 2rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.Title p {
+  color: #a8a8c4;
+  margin: 0.6rem 0 0;
+  font-size: 1rem;
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.5rem;
 }
 
 .carte {
-  display: block;
-  padding: 1.2rem 1.5rem;
-  background: #2a2a3d;
-  border: 3px solid #a8a8ff;
-  border-radius: 10px;
-  color: white;
-  text-decoration: none;  
-  transition: transform 0.2s;
-  margin: 2%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.4rem;
+  background: #1a1a2a;
+  border: 1px solid #323250;
+  border-radius: 12px;
+  color: #f0f0ff;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .carte:hover {
-transform: scale(1.01);
+  transform: translateY(-3px);
+  border-color: #a8a8ff;
+  background: #202034;
+  box-shadow: 0 8px 24px rgba(168, 168, 255, 0.14);
+}
+
+.carte h2 {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin: 0.35rem 0 0.5rem;
+  color: #f6f6ff;
+}
+
+.carte p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #c2c2dc;
+  margin: 0 0 1rem;
 }
 
 .preview {
   width: 100%;
-  height: auto;
+  height: 190px;
   object-fit: cover; /* recadre l'image sans la déformer */
-  border-radius: 6px;
-  margin-top: 0.8rem;
+  border-radius: 8px;
+  margin-top: 0.9rem;
   display: block;
 }
 
 .date {
-  font-size: 0.85rem;
-  color: #8a8aa0;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.82rem;
+  color: #9090b4;
+  letter-spacing: 0.03em;
 }
-
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
 }
 
 .tag {
-  font-size: 0.8rem;
-  color: #a8a8ff;
-  background: #3a3a5a;
-  padding: 0.15rem 0.6rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.78rem;
+  color: #b8b8ff;
+  background: rgba(168, 168, 255, 0.12);
+  border: 1px solid rgba(168, 168, 255, 0.25);
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
 }
 
-
 #recherche {
   width: 100%;
-  padding: 0.8rem 1.2rem;
-  margin-bottom: 1.5rem;
+  padding: 0.85rem 1.2rem;
+  margin-bottom: 1.8rem;
   font-family: inherit;
   font-size: 1rem;
   color: #f0f0ff;
-  background: #2a2a3d;
-  border: 3px solid #3a3a5a;
-  border-radius: 10px;
-  transition: border-color 0.2s;
+  background: #1a1a2a;
+  border: 1.5px solid #323250;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-
+#recherche::placeholder {
+  color: #7c7c9e;
+}
 
 /* focus quand on clique dedans */
 #recherche:focus {
-  outline: none;/* enlève le contour bleu du navigateur */
-  border-color: #a8a8ff;/* la bordure s'allume en violet */
+  outline: none; /* enlève le contour bleu du navigateur */
+  border-color: #a8a8ff; /* la bordure s'allume en violet */
+  box-shadow: 0 0 0 3px rgba(168, 168, 255, 0.15);
 }
 
+#aucun-resultat {
+  display: none;
+  text-align: center;
+  color: #9090b4;
+  padding: 2.5rem 1rem;
+  font-size: 1rem;
+}
 
 .entete {
   display: flex;
-  align-items: center; 
-  gap: 1rem;  
-}           
+  align-items: center;
+  gap: 1rem;
+}
 
 .logo {
-  height: 60px;     
+  height: 54px;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .cartes {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
 }
