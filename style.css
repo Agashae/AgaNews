@@ -4,9 +4,9 @@
 
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  max-width: 1320px;
+  max-width: 1720px;
   margin: 0 auto;
-  padding: 2rem 1.5rem 3rem;
+  padding: 2rem 2.5rem 3rem;
   background-color: #0d0d14;
   color: #e2e2f0;
   line-height: 1.5;
@@ -32,7 +32,7 @@ body {
 
 .cartes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
   gap: 2rem;
 }
 
