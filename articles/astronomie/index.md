@@ -19,6 +19,7 @@ Le tout est composé de 2 partie
 - [13.08.2026 · La Voie lactée](observations/2026-08-13-voie-lactee/)
 - [16.08.2026 · La Lune et Vénus](observations/2026-08-16-lune-et-venus/)
 - [27.09.2026 · La Lune orange](observations/2026-09-27-lune-orange/)
+- [13.12.2026 · Les Géminides](observations/2026-12-13-geminides/)
 
 ## Mon matériel
 
