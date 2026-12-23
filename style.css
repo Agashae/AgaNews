@@ -50,7 +50,7 @@ body {
 
 .carte:hover {
   transform: translateY(-3px);
-  border-color: #a8a8ff;
+  border-color: rgba(168, 168, 255, 0.4);
   background: #202034;
   box-shadow: 0 8px 24px rgba(168, 168, 255, 0.14);
 }
