@@ -6,8 +6,11 @@
 @import "{{ site.theme }}";
 
 // Même base que la page d'accueil (style.css)
+// color-scheme: dark = barres de défilement sombres (avant : barre blanche sous les blocs de code)
+html { color-scheme: dark; }
+
 body {
-  max-width: 750px;
+  max-width: 820px;
   margin: 0 auto;
   padding: 1.5rem;
   background-color: #0d0d14;
@@ -22,7 +25,16 @@ h1 a {
 
 h1, h2, h3 { color: #f0f0ff; }
 
+// les traits sous les titres et les --- étaient blancs et trop flashy sur fond sombre
+h1 { border-bottom: 1px solid #3a3a5a !important; }
 h2 { border-bottom: 2px solid #3a3a5a !important; }
+
+.markdown-body hr {
+  height: 1px;
+  background-color: #3a3a5a;
+  border: 0;
+  margin: 2rem 0;
+}
 
 a { color: #a8a8ff; }
 
@@ -32,14 +44,30 @@ code, pre, .highlight {
 }
 
 // Le thème met sa propre police sur le bloc de l'article alors mettre .markdown-body pour écraser celle du body
-.markdown-body,
+// Texte courant : même police lisible que les cartes de l'accueil (Courier New fatigue sur les longs paragraphes)
+.markdown-body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 1.06rem;
+  line-height: 1.75;
+  color: #c8c8e0;
+}
+
+// Courier New gardée pour l'identité AgaNews : titres, code et tableaux de réglages
 .markdown-body h1,
 .markdown-body h2,
 .markdown-body h3,
 .markdown-body code,
-.markdown-body pre {
+.markdown-body pre,
+.markdown-body table {
   font-family: 'Courier New', Courier, monospace !important;
 }
+
+// plus d'air au-dessus des titres de section pour mieux découper l'article
+.markdown-body h2 { margin-top: 2.5rem; }
+.markdown-body h3 { margin-top: 2rem; }
+
+.markdown-body p,
+.markdown-body li { margin-bottom: 0.9rem; }
 
 //cacher le pied de page du thème ("This site is open source. Improve this page")
 .footer { display: none; }
@@ -75,4 +103,51 @@ strong {
 .markdown-body table th {
   background-color: #2a2a3d !important;
   color: #a8a8ff;
+}
+
+
+
+// images des articles : centrées, coins arrondis comme les cartes de l'accueil
+.markdown-body img {
+  display: block;
+  margin: 1.5rem auto;
+  border-radius: 10px;
+  border: 1px solid #323250;
+  box-sizing: border-box; // la bordure reste dans la largeur de l'image (le thème met content-box)
+  background-color: transparent; // le thème met un fond blanc derrière les images
+}
+
+// colonne "Réglage" des tableaux : évite que "Temps de pose" passe sur 2 lignes
+.markdown-body table td:first-child {
+  white-space: nowrap;
+}
+
+// coloration du code : le thème utilise des couleurs prévues pour un fond blanc
+// (ex : --list en bleu foncé illisible sur fond sombre)
+.highlight {
+  .c, .c1, .cm, .cs { color: #8a8aac !important; font-style: italic; } // commentaires
+  .k, .kd, .kn, .kr, .kt { color: #c792ea !important; }               // mots-clés
+  .s, .s1, .s2, .sb, .sh { color: #c3e88d !important; }                // textes entre guillemets
+  .m, .mi, .mf, .mh { color: #f78c6c !important; }                     // nombres
+  .nb, .nf, .nc, .nn, .bp { color: #82aaff !important; }               // commandes / fonctions / sections ([wsl2])
+  .nt, .na, .nv, .vi, .o, .ow { color: #89ddff !important; }           // options (--list), variables, opérateurs
+}
+
+// lien "Retour aux articles" en bas de chaque article
+.retour-accueil {
+  display: inline-block;
+  margin-top: 3rem;
+  padding: 0.6rem 1.1rem;
+  font-family: 'Courier New', Courier, monospace;
+  color: #b8b8ff !important;
+  background: rgba(168, 168, 255, 0.12);
+  border: 1px solid rgba(168, 168, 255, 0.25);
+  border-radius: 999px;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.retour-accueil:hover {
+  background: rgba(168, 168, 255, 0.2);
+  border-color: rgba(168, 168, 255, 0.4);
 }

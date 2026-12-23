@@ -2,8 +2,10 @@
 <!--
   Copie du layout du thème Primer (pages-themes/primer, _layouts/default.html).
   Jekyll utilise ce fichier à la place de celui du thème pour toutes les pages .md.
-  Seul changement : le contenu de l'article ajoute loading="lazy" et decoding="async" à chaque image,
-  pour que les photos des articles ne se téléchargent qu'au moment où on scrolle jusqu'à elles.
+  Changements :
+  - le contenu de l'article ajoute loading="lazy" et decoding="async" à chaque image,
+    pour que les photos ne se téléchargent qu'au moment où on scrolle jusqu'à elles
+  - un lien "Retour aux articles" en bas de chaque page
 -->
 <html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
   <head>
@@ -22,6 +24,8 @@
       {% endif %}
 
       {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
+
+      <a class="retour-accueil" href="{{ "/" | relative_url }}">← Retour aux articles</a>
 
       {% if site.github.private != true and site.github.license %}
       <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
